@@ -11,7 +11,7 @@ export interface Pacientes {
   edad: number;
 }
 
-// Datos iniciales de pacientes
+// Datos iniciales
 export const pacientes: Pacientes[] = [
   { id: 1, nombre: "John", apellidos: "Doe", sexo: "Male", temperatura: 36.8, frecuenciaCardiaca: 80, especialidad: "Medico de familia", edad: 44 },
   { id: 2, nombre: "Jane", apellidos: "Doe", sexo: "Female", temperatura: 36.8, frecuenciaCardiaca: 70, especialidad: "Medico de familia", edad: 43 },
@@ -21,62 +21,27 @@ export const pacientes: Pacientes[] = [
   { id: 6, nombre: "Brian", apellidos: "Kid", sexo: "Male", temperatura: 39.8, frecuenciaCardiaca: 80, especialidad: "Pediatra", edad: 11 }
 ];
 
-// Apartado 1a
-export const obtenPacientesAsignadosAPediatria = (pacientes: Pacientes[]): Pacientes[] => {
-  const resultado: Pacientes[] = [];
-  for (let i = 0; i < pacientes.length; i++) {
-    if (pacientes[i].especialidad === "Pediatra") {
-      resultado.push(pacientes[i]);
-    }
-  }
-  return resultado;
-};
+// Apartado 1a: pacientes de Pediatría
+export const obtenPacientesAsignadosAPediatria = (pacientes: Pacientes[]): Pacientes[] =>
+  pacientes.filter(p => p.especialidad === "Pediatra");
 
-// Apartado 1b
-export const obtenPacientesAsignadosAPediatriaYMenorDeDiezAnios = (pacientes: Pacientes[]): Pacientes[] => {
-  const resultado: Pacientes[] = [];
-  for (let i = 0; i < pacientes.length; i++) {
-    if (pacientes[i].especialidad === "Pediatra" && pacientes[i].edad < 10) {
-      resultado.push(pacientes[i]);
-    }
-  }
-  return resultado;
-};
+// Apartado 1b: pediatría menores de 10 años
+export const obtenPacientesAsignadosAPediatriaYMenorDeDiezAnios = (pacientes: Pacientes[]): Pacientes[] =>
+  pacientes.filter(p => p.especialidad === "Pediatra" && p.edad < 10);
 
-// Apartado 2
-export const activarProtocoloUrgencia = (pacientes: Pacientes[]): boolean => {
-  for (let i = 0; i < pacientes.length; i++) {
-    if (pacientes[i].frecuenciaCardiaca > 100 && pacientes[i].temperatura > 39) {
-      return true;
-    }
-  }
-  return false;
-};
+// Apartado 2: activar protocolo de urgencia
+export const activarProtocoloUrgencia = (pacientes: Pacientes[]): boolean =>
+  pacientes.some(p => p.frecuenciaCardiaca > 100 && p.temperatura > 39);
 
-// Apartado 3
-export const reasignaPacientesAMedicoFamilia = (pacientes: Pacientes[]): Pacientes[] => {
-  const resultado: Pacientes[] = [];
-  for (let i = 0; i < pacientes.length; i++) {
-    const paciente = { ...pacientes[i] };
-    if (paciente.especialidad === "Pediatra") {
-      paciente.especialidad = "Medico de familia";
-    }
-    resultado.push(paciente);
-  }
-  return resultado;
-};
+// Apartado 3: reasignar pacientes de pediatría a médico de familia
+export const reasignaPacientesAMedicoFamilia = (pacientes: Pacientes[]): Pacientes[] =>
+  pacientes.map(p => p.especialidad === "Pediatra" ? { ...p, especialidad: "Medico de familia" } : p);
 
-// Apartado 4
-export const HayPacientesDePediatria = (pacientes: Pacientes[]): boolean => {
-  for (let i = 0; i < pacientes.length; i++) {
-    if (pacientes[i].especialidad === "Pediatra") {
-      return true;
-    }
-  }
-  return false;
-};
+// Apartado 4: comprobar si hay pacientes de pediatría
+export const HayPacientesDePediatria = (pacientes: Pacientes[]): boolean =>
+  pacientes.some(p => p.especialidad === "Pediatra");
 
-// Apartado 5 (opcional)
+// Apartado 5 (opcional): contar pacientes por especialidad
 export interface NumeroPacientesPorEspecialidad {
   medicoDeFamilia: number;
   pediatria: number;
@@ -84,11 +49,10 @@ export interface NumeroPacientesPorEspecialidad {
 }
 
 export const cuentaPacientesPorEspecialidad = (pacientes: Pacientes[]): NumeroPacientesPorEspecialidad => {
-  const conteo: NumeroPacientesPorEspecialidad = { medicoDeFamilia: 0, pediatria: 0, cardiologia: 0 };
-  for (let i = 0; i < pacientes.length; i++) {
-    if (pacientes[i].especialidad === "Medico de familia") conteo.medicoDeFamilia++;
-    if (pacientes[i].especialidad === "Pediatra") conteo.pediatria++;
-    if (pacientes[i].especialidad === "Cardiólogo") conteo.cardiologia++;
-  }
-  return conteo;
+  return pacientes.reduce<NumeroPacientesPorEspecialidad>((acc, p) => {
+    if (p.especialidad === "Medico de familia") acc.medicoDeFamilia++;
+    if (p.especialidad === "Pediatra") acc.pediatria++;
+    if (p.especialidad === "Cardiólogo") acc.cardiologia++;
+    return acc;
+  }, { medicoDeFamilia: 0, pediatria: 0, cardiologia: 0 });
 };

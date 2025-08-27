@@ -1,5 +1,4 @@
 import {
-  Pacientes,
   pacientes,
   obtenPacientesAsignadosAPediatria,
   obtenPacientesAsignadosAPediatriaYMenorDeDiezAnios,
